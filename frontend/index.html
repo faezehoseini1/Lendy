@@ -6,6 +6,8 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <link rel="apple-touch-icon" href="icon-192.png">
+  <link rel="manifest" href="manifest.webmanifest">
   <title>LENDY | آینده تأمین مالی جمعی</title>
     <link href="https://fonts.googleapis.com/css2?family=Exo+2:wght@800&display=swap" rel="stylesheet">
 </head>
@@ -22,7 +24,8 @@
   <nav class="navbar">
 
     <div class="logo">
-      <span id="l1">L</span><span id="l2">e</span><span id="l3">n</span><span id="l4">d</span><span id="l5">y</span>
+      <img src="logo.svg" alt="لندی" width="44" height="44">
+      <bdi class="logo-word" dir="ltr" aria-hidden="true"><span id="l1">L</span><span id="l2">e</span><span id="l3">n</span><span id="l4">d</span><span id="l5">y</span></bdi>
     </div>
 
     <div class="menu">
@@ -33,7 +36,11 @@
       <a href="#contact">ارتباط با ما</a>
     </div>
 
-    <button class="theme-btn">☾</button>
+    <div class="navbar-actions">
+      <button class="theme-btn" type="button" aria-label="تغییر پوسته">☾</button>
+      <button class="secondary-btn" type="button" data-auth-action>ورود</button>
+      <button class="primary-btn" type="button" id="install-app">نصب اپلیکیشن</button>
+    </div>
 
   </nav>
   <!-- HERO -->
@@ -56,7 +63,10 @@
       </h1>
 
       <div class="hero-buttons">
-        <button class="primary-btn">تشکیل گروه</button>
+        <div class="hero-auth">
+          <button type="button" data-auth-action>ورود</button>
+          <button type="button" data-auth-action>ثبت‌نام</button>
+        </div>
       </div>
 
     </div>
@@ -89,6 +99,22 @@
 
     </div>
 
+  </section>
+
+  <section class="loan-fee" aria-labelledby="loan-fee-title">
+    <h2 id="loan-fee-title">محاسبه کارمزد وام</h2>
+    <form id="loan-fee-form" novalidate>
+      <div class="loan-fee-controls">
+        <div class="loan-fee-field">
+          <label for="loan-amount">مبلغ کل وام (تومان)</label>
+          <input id="loan-amount" type="text" inputmode="numeric" placeholder="مثلاً ۱۰٬۰۰۰٬۰۰۰"
+            autocomplete="off" aria-describedby="loan-fee-result" required>
+        </div>
+        <span class="loan-fee-rate">نرخ کارمزد: ۱۰٪</span>
+        <button class="primary-btn" type="submit">محاسبه</button>
+      </div>
+      <output id="loan-fee-result" for="loan-amount"></output>
+    </form>
   </section>
 
   <!-- WHAT IS LENDY -->
@@ -362,6 +388,23 @@
     </p>ّ
 
   </footer>
+
+  <dialog class="homepage-dialog" id="auth-dialog" aria-labelledby="auth-title">
+    <h2 id="auth-title"></h2>
+    <p>ورود و ثبت‌نام هنوز در لندی فعال نشده‌اند.</p>
+    <form method="dialog">
+      <button class="secondary-btn">بستن</button>
+    </form>
+  </dialog>
+
+  <dialog class="homepage-dialog" id="install-dialog" aria-labelledby="install-title">
+    <h2 id="install-title">نصب اپلیکیشن</h2>
+    <p>از منوی مرورگر گزینهٔ «نصب برنامه» یا «افزودن به صفحهٔ اصلی» را انتخاب کنید.</p>
+    <p>در آیفون، در Safari از منوی اشتراک‌گذاری گزینهٔ «افزودن به صفحهٔ اصلی» را انتخاب کنید.</p>
+    <form method="dialog">
+      <button class="secondary-btn">بستن</button>
+    </form>
+  </dialog>
 
   <script src="main.js"></script>
 </body>
