@@ -187,3 +187,75 @@ document.querySelectorAll('.logo-word span').forEach((el, i) => {
         el.style.transform = 'translateY(0)';
     }, 200 + i * 100);
 });
+
+const authDialog = document.getElementById('auth-dialog');
+const authTitle = document.getElementById('auth-title');
+
+document.querySelectorAll('[data-auth-action]').forEach(button => {
+    button.addEventListener('click', () => {
+        authTitle.textContent = button.textContent;
+        authDialog.showModal();
+    });
+});
+
+const installButton = document.getElementById('install-app');
+const installDialog = document.getElementById('install-dialog');
+let installPrompt;
+
+window.addEventListener('beforeinstallprompt', event => {
+    event.preventDefault();
+    installPrompt = event;
+});
+
+installButton.addEventListener('click', async () => {
+    if (!installPrompt) {
+        installDialog.showModal();
+        return;
+    }
+
+    const prompt = installPrompt;
+    installPrompt = undefined;
+    try {
+        await prompt.prompt();
+    } catch {
+        installDialog.showModal();
+    }
+});
+
+window.addEventListener('appinstalled', () => {
+    installPrompt = undefined;
+    installButton.hidden = true;
+    installDialog.close();
+});
+
+const loanFeeForm = document.getElementById('loan-fee-form');
+const loanAmount = document.getElementById('loan-amount');
+const loanFeeResult = document.getElementById('loan-fee-result');
+const tomanFormat = new Intl.NumberFormat('fa-IR');
+
+loanAmount.addEventListener('input', () => {
+    loanAmount.removeAttribute('aria-invalid');
+    loanFeeResult.textContent = '';
+});
+
+loanFeeForm.addEventListener('submit', event => {
+    event.preventDefault();
+
+    const value = loanAmount.value.trim()
+        .replace(/[۰-۹]/g, digit => String(digit.charCodeAt(0) - '۰'.charCodeAt(0)))
+        .replace(/[٠-٩]/g, digit => String(digit.charCodeAt(0) - '٠'.charCodeAt(0)));
+    const isValidAmount = /^\d+$|^\d{1,3}(?:[,٬،\s]\d{3})+$/.test(value);
+    const amount = isValidAmount ? BigInt(value.replace(/[,٬،\s]/g, '')) : 0n;
+
+    if (amount === 0n) {
+        loanAmount.setAttribute('aria-invalid', 'true');
+        loanFeeResult.textContent = 'مبلغ وام را به‌صورت عدد صحیح و بزرگ‌تر از صفر وارد کنید.';
+        loanAmount.focus();
+        return;
+    }
+
+    const whole = tomanFormat.format(amount / 10n);
+    const fraction = amount % 10n;
+    const fee = fraction === 0n ? whole : `${whole}٫${tomanFormat.format(fraction)}`;
+    loanFeeResult.textContent = `کارمزد وام: ${fee} تومان`;
+});

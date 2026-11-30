@@ -3,12 +3,13 @@
 .logo {
     display: flex;
     align-items: center;
-    gap: 14px;
+    gap: 6px;
+    flex-shrink: 0;
 }
 
 .logo img {
-    width: 60px;
-    height: 60px;
+    width: 44px;
+    height: 44px;
     object-fit: contain;
 
     filter:
@@ -138,6 +139,8 @@ body {
 
     align-items: center;
 
+    gap: 16px;
+
     backdrop-filter: blur(20px);
 
     background: var(--surface);
@@ -145,16 +148,6 @@ body {
     border: 1px solid var(--border);
 
     border-radius: 24px;
-}
-
-.logo {
-    width: fit-content;
-    display: flex;
-    align-items: center;
-    gap: 0;
-    direction: ltr;
-    width: auto;
-    flex-shrink: 0;
 }
 
 .logo-ring {
@@ -197,8 +190,6 @@ body {
 
 .logo span {
 
-    margin-right: 60px;
-
     font-weight: 700;
 
     letter-spacing: 2px;
@@ -214,7 +205,7 @@ body {
 
     display: flex;
 
-    gap: 30px;
+    gap: clamp(12px, 2vw, 30px);
 }
 
 .menu a {
@@ -245,6 +236,26 @@ body {
     background: rgba(255, 255, 255, .1);
 
     color: white;
+}
+
+.navbar-actions {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    white-space: nowrap;
+}
+
+.navbar-actions .primary-btn,
+.navbar-actions .secondary-btn {
+    padding: 9px 14px;
+    border-radius: 12px;
+    font-family: inherit;
+}
+
+@media (display-mode: standalone) {
+    #install-app {
+        display: none;
+    }
 }
 
 /* HERO */
@@ -579,6 +590,108 @@ section h2 {
     font-size: 42px;
 }
 
+.loan-fee {
+    margin: clamp(48px, 6vw, 90px) auto;
+    padding: clamp(16px, 4vw, 40px);
+    border: 1px solid var(--border);
+    border-radius: 24px;
+    background: var(--surface);
+}
+
+.loan-fee h2 {
+    margin-bottom: 24px;
+    text-align: start;
+    font-size: clamp(1.4rem, 3vw, 2rem);
+}
+
+.loan-fee-controls {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto auto;
+    align-items: end;
+    gap: 12px;
+}
+
+.loan-fee-field label {
+    display: block;
+    margin-bottom: 8px;
+}
+
+.loan-fee input,
+.loan-fee-rate,
+.loan-fee .primary-btn {
+    min-height: 48px;
+    padding: 10px 14px;
+    border-radius: 12px;
+    font-family: inherit;
+    font-size: 1rem;
+    line-height: 1.5;
+}
+
+.loan-fee input {
+    width: 100%;
+    background: var(--bg);
+    border: 1px solid var(--border);
+    color: var(--text);
+}
+
+.loan-fee input::placeholder {
+    color: var(--muted);
+}
+
+.loan-fee-rate {
+    display: flex;
+    align-items: center;
+    background: var(--bg);
+    color: var(--blue);
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+.loan-fee output {
+    display: block;
+    color: var(--green);
+    font-weight: 700;
+    overflow-wrap: anywhere;
+}
+
+.loan-fee output:not(:empty) {
+    margin-top: 16px;
+}
+
+.loan-fee input[aria-invalid="true"] {
+    border-color: #fca5a5;
+}
+
+.loan-fee:has(input[aria-invalid="true"]) output {
+    color: #fca5a5;
+}
+
+.homepage-dialog {
+    max-width: min(90%, 440px);
+    max-height: 90%;
+    margin: auto;
+    padding: 24px;
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    background: var(--bg);
+    color: var(--text);
+    box-shadow: var(--shadow);
+}
+
+.homepage-dialog::backdrop {
+    background: rgba(0, 0, 0, .65);
+}
+
+.homepage-dialog p {
+    margin-top: 12px;
+    color: var(--muted);
+}
+
+.homepage-dialog .secondary-btn {
+    margin-top: 20px;
+    font-family: inherit;
+}
+
 .cards {
 
     display: grid;
@@ -774,6 +887,10 @@ footer p {
         font-size: 42px;
     }
 
+    .hero-buttons {
+        justify-content: center;
+    }
+
     .menu {
 
         display: none;
@@ -813,6 +930,49 @@ footer p {
 
     }
 
+}
+
+@media (max-width: 600px) {
+    .navbar {
+        flex-wrap: wrap;
+        gap: 8px;
+        padding: 12px;
+    }
+
+    .navbar .logo img {
+        width: 32px;
+        height: 32px;
+    }
+
+    .navbar-actions {
+        gap: 6px;
+        margin-inline-start: auto;
+    }
+
+    .navbar-actions .theme-btn {
+        width: 34px;
+        height: 38px;
+    }
+
+    .navbar-actions .primary-btn,
+    .navbar-actions .secondary-btn {
+        min-height: 38px;
+        padding: 6px 9px;
+    }
+
+    .loan-fee-controls {
+        grid-template-columns: minmax(0, 1fr) auto;
+    }
+
+    .loan-fee-field {
+        grid-column: 1 / -1;
+    }
+}
+
+@media (max-width: 360px) {
+    .navbar .logo-word {
+        display: none;
+    }
 }
 
 .money-core {
@@ -858,10 +1018,33 @@ footer p {
     pointer-events: none;
 }
 
-.hero-buttons .primary-btn {
-    padding: 20px 60px;
-    font-size: 18px;
+.hero-auth {
+    display: inline-flex;
     border-radius: 20px;
+    background: linear-gradient(135deg, var(--blue), var(--green));
+    color: var(--bg);
+}
+
+.hero-auth button {
+    padding: 16px clamp(20px, 3vw, 36px);
+    border: 0;
+    background: transparent;
+    color: inherit;
+    font: inherit;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.hero-auth button + button {
+    border-inline-start: 1px solid rgba(8, 17, 31, .28);
+}
+
+.hero-auth button:hover {
+    background: rgba(8, 17, 31, .08);
+}
+
+.hero-auth button:focus-visible {
+    outline-offset: -4px;
 }
 
 .card-icon {
