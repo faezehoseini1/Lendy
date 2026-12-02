@@ -846,6 +846,12 @@ footer p {
     margin-top: 10px;
 }
 
+footer .footer-link {
+    color: inherit;
+    text-decoration: underline;
+    text-underline-offset: .25em;
+}
+
 /* Animations */
 
 @keyframes spin {
